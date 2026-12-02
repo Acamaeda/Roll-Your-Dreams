@@ -114,16 +114,16 @@ func _integrate_forces(state: PhysicsDirectBodyState3D):
 	nonscaling.rotation = global_rotation
 	nonscaling.position = global_position
 	for child in nonrolling.get_node("Pusher").get_children():
-		child.animation = animation
+		child.direction = animation
 
 	last_pos = position
 	last_rot = rotation
 
 func calc_animation():
 	var adjusted_velocity = linear_velocity.rotated(Vector3.UP, camera_angle*-1)
-	var y = adjusted_velocity.z *-1
+	var y = adjusted_velocity.z *-1 * 3 / max_speed 
 	if (abs(y)) < 0.001: y = 0.0
-	var x = adjusted_velocity.x + turn_vel
+	var x = adjusted_velocity.x / max_speed * 3 / horizontal_mult + turn_vel /turn_speed
 	if (abs(x)) < 0.001: x = 0.0
 
 	return Vector2(x, y)

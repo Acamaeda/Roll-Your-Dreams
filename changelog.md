@@ -1,5 +1,8 @@
 # Changelog
 
+#0.6
+- Fixed turning animation.
+
 #0.5
 - Added Pusher Character support, and a simple demo character.
 - Restructured the player object so custom players will work better.
