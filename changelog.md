@@ -1,5 +1,10 @@
 # Changelog
 
+#0.6
+- Added end-of-level screen.
+- Update Godot to 4.8
+- Fixed player animation snapping between stopped and moving.
+
 #0.5
 - Added Pusher Character support, and a simple demo character.
 - Restructured the player object so custom players will work better.
