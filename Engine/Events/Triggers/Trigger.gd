@@ -39,8 +39,8 @@ func check_done():
 			if child.active:
 				return
 		active = false
+		finished.emit()
 		if get_parent() is Trigger:
-			finished.emit()
 			return
 		if !repeatable:
 			queue_free()

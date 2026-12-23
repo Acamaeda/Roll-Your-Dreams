@@ -60,35 +60,26 @@ func check_end_time(value):
 		get_parent().end_level()
 
 func check_end_level(value):
-	if !check_condition(value, end_mode, end_target):
+	if !Utils.check_condition(value, end_mode, end_target):
 		return
 	get_parent().end_level()
 
 func check_perfect(value):
-	if !check_condition(value, perfect_mode, perfect_target):
+	if !Utils.check_condition(value, perfect_mode, perfect_target):
 		return
 	get_parent().end_level(Utils.endings.PERFECT)
 
 func check_fail(value):
-	if !check_condition(value, win_mode, win_target):
+	if !Utils.check_condition(value, win_mode, win_target):
 		return
 	get_parent().end_level(Utils.endings.LOSE)
 
 func get_end_status():
-	if(win_counter && !check_condition(win_counter.value, win_mode, win_target)): return Utils.endings.LOSE
-	elif perfect_counter && check_condition(perfect_counter.value, perfect_mode, perfect_target): return Utils.endings.PERFECT
+	if(win_counter && !Utils.check_condition(win_counter.value, win_mode, win_target)): return Utils.endings.LOSE
+	elif perfect_counter && Utils.check_condition(perfect_counter.value, perfect_mode, perfect_target): return Utils.endings.PERFECT
 	else: return Utils.endings.NORMAL
 
-func check_condition(value, mode, target):
-	match mode:
-		0:
-			return value > target
-		1:
-			return value > target
-		2:
-			return value >= target
-		3:
-			return value <= target
+
 
 func _validate_property(property: Dictionary):
 	if property.name == "time_limit":

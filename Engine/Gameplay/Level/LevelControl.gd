@@ -30,8 +30,4 @@ func end_level(_mode = 0):
 	if (_mode == Utils.endings.LOSE):
 		get_node("Bad Ending").trigger()
 	else:
-		var results = UI.get_node("ResultScreen")
-		results.visible = true
-		var anim : AnimationPlayer = results.get_node("AnimationPlayer") 
-		anim.play("ShowResults")
-		get_node("Ending").trigger()
+		get_node("End of Level").start_ending(_mode)

@@ -3,6 +3,8 @@ extends Counter
 class_name SizeCounter
 
 var collector 
+var display_name = "Size"
+var display = true
 
 func _ready():
 	if Engine.is_editor_hint():
