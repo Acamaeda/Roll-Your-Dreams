@@ -4,6 +4,7 @@
 - Added end-of-level screen.
 - Update Godot to 4.8
 - Fixed player animation snapping between stopped and moving.
+- Fixed some event-related bugs.
 
 #0.5
 - Added Pusher Character support, and a simple demo character.

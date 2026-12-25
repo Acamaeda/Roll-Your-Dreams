@@ -70,7 +70,7 @@ map_scale = 0.05
 timer_mode = 1
 end_counter = NodePath("../Counters/Size")
 end_mode = 2
-end_target = 0.0501
+end_target = 0.5
 
 [node name="Sugar" parent="Level Control/Counters" parent_id_path=PackedInt32Array(574180729, 398504699) index="1" unique_id=1378333904 instance=ExtResource("3_805a2")]
 use_label = true
@@ -98,7 +98,8 @@ dialogue = Array[String](["That was a nice little adventure,, let's see how you 
 
 [node name="IfCounterValue" parent="Level Control/End of Level/Other Dialogue" parent_id_path=PackedInt32Array(574180729, 665913010, 1193955239) index="0" unique_id=1718198340 node_paths=PackedStringArray("counter") instance=ExtResource("30_wwd5q")]
 counter = NodePath("../../../Counters/Sugar")
-target = 0.0
+mode = 3
+target = 1000.0
 
 [node name="ShowDialogue" parent="Level Control/End of Level/Other Dialogue/IfCounterValue" unique_id=1781498416 instance=ExtResource("14_smuyr")]
 dialogue = Array[String](["And a whole kilogram of sugar!", "That probably isn't healthy..."])
@@ -115,6 +116,9 @@ mode = 1
 [node name="ShowDialogue" parent="Level Control/End of Level/Ranks/S Rank/Rank Dialogue" parent_id_path=PackedInt32Array(574180729, 665913010, 360858008, 544504576) index="0" unique_id=1622087298]
 dialogue = Array[String](["Under a minute! That's insane! Great job!", "You get a cookie. (Metaphorically)"])
 
+[node name="ShowDialogue" parent="Level Control/End of Level/Ranks/S Rank/Final Dialouge" parent_id_path=PackedInt32Array(574180729, 665913010, 360858008, 2111304384) index="0" unique_id=1006631096 instance=ExtResource("14_smuyr")]
+dialogue = Array[String](["You can really roll those dreams!"])
+
 [node name="A Rank" parent="Level Control/End of Level/Ranks" parent_id_path=PackedInt32Array(574180729, 665913010, 1744739119) index="1" unique_id=67504447 instance=ExtResource("7_6x4it")]
 rank_name = "A"
 score_threshold = 75
@@ -122,6 +126,9 @@ mode = 1
 
 [node name="ShowDialogue" parent="Level Control/End of Level/Ranks/A Rank/Rank Dialogue" parent_id_path=PackedInt32Array(67504447, 544504576) index="0" unique_id=1622087298]
 dialogue = Array[String](["That's fast! Only a pro could be faster!"])
+
+[node name="ShowDialogue" parent="Level Control/End of Level/Ranks/A Rank/Final Dialouge" parent_id_path=PackedInt32Array(67504447, 2111304384) index="0" unique_id=985987009 instance=ExtResource("14_smuyr")]
+dialogue = Array[String](["I wonder what you'll roll up next?"])
 
 [node name="B Rank" parent="Level Control/End of Level/Ranks" parent_id_path=PackedInt32Array(574180729, 665913010, 1744739119) index="2" unique_id=1704754834 instance=ExtResource("7_6x4it")]
 rank_name = "B"
@@ -131,6 +138,9 @@ mode = 1
 [node name="ShowDialogue" parent="Level Control/End of Level/Ranks/B Rank/Rank Dialogue" parent_id_path=PackedInt32Array(1704754834, 544504576) index="0" unique_id=1622087298]
 dialogue = Array[String](["Not bad at all!"])
 
+[node name="ShowDialogue" parent="Level Control/End of Level/Ranks/B Rank/Final Dialouge" parent_id_path=PackedInt32Array(1704754834, 2111304384) index="0" unique_id=490884105 instance=ExtResource("14_smuyr")]
+dialogue = Array[String](["I wonder what you'll roll up next?"])
+
 [node name="C Rank" parent="Level Control/End of Level/Ranks" parent_id_path=PackedInt32Array(574180729, 665913010, 1744739119) index="3" unique_id=1655962260 instance=ExtResource("7_6x4it")]
 rank_name = "C"
 score_threshold = 135
@@ -139,6 +149,9 @@ mode = 1
 [node name="ShowDialogue" parent="Level Control/End of Level/Ranks/C Rank/Rank Dialogue" parent_id_path=PackedInt32Array(1655962260, 544504576) index="0" unique_id=1622087298]
 dialogue = Array[String](["You took your time, but I hope you had fun!"])
 
+[node name="ShowDialogue" parent="Level Control/End of Level/Ranks/C Rank/Final Dialouge" parent_id_path=PackedInt32Array(1655962260, 2111304384) index="0" unique_id=1251805693 instance=ExtResource("14_smuyr")]
+dialogue = Array[String](["I wonder what you'll roll up next?"])
+
 [node name="D Rank" parent="Level Control/End of Level/Ranks" parent_id_path=PackedInt32Array(574180729, 665913010, 1744739119) index="4" unique_id=1680767490 instance=ExtResource("7_6x4it")]
 rank_name = "D"
 score_threshold = 135
@@ -146,6 +159,9 @@ mode = 2
 
 [node name="ShowDialogue" parent="Level Control/End of Level/Ranks/D Rank/Rank Dialogue" parent_id_path=PackedInt32Array(1680767490, 544504576) index="0" unique_id=1622087298]
 dialogue = Array[String](["It's not about how fast you went, but if you had fun along the way."])
+
+[node name="ShowDialogue" parent="Level Control/End of Level/Ranks/D Rank/Final Dialouge" parent_id_path=PackedInt32Array(1680767490, 2111304384) index="0" unique_id=1390105086 instance=ExtResource("14_smuyr")]
+dialogue = Array[String](["I wonder what you'll roll up next?"])
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1231630966]
 transform = Transform3D(0.99997354, 0, -0.0072779586, 0.0060000415, -0.5659891, 0.8243909, -0.004119245, -0.8244127, -0.5659741, -12.963337, 14.23407, 3.0084782)
@@ -194,7 +210,7 @@ rollable = false
 include_in_collection = false
 
 [node name="Ghost" parent="Zone/Rollables" parent_id_path=PackedInt32Array(1418971655, 1164383247) index="3" unique_id=1793811647 instance=ExtResource("12_5oreu")]
-transform = Transform3D(0.37037036, 0, 0, 0, 0.37037036, 0, 0, 0, 0.37037036, -32.25306, 11.39706, -4.381372)
+transform = Transform3D(0.3703704, 0, 0, 0, 0.3703704, 0, 0, 0, 0.3703704, -32.25306, 11.39706, -4.381372)
 
 [node name="Resize" parent="Zone/Rollables/Ghost" unique_id=1411144577 instance=ExtResource("15_3w3u0")]
 scale = 0.0462962962963
@@ -218,19 +234,19 @@ transform = Transform3D(-0.5845319, 0, -0.06376887, 0, 0.588, 0, 0.06376887, 0, 
 transform = Transform3D(-0.7910099, 0, 0.6118033, 0, 1, 0, -0.6118033, 0, -0.7910099, -6.593, 0, 23.127)
 
 [node name="Duck" parent="Zone/Rollables/Jail/Duck Wall" unique_id=731869967 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(0.55, 0, -2.3841858e-07, 0, 0.5499876, 0, 2.3841858e-07, 0, 0.55, 0, 0, 0)
+transform = Transform3D(0.5500001, 0, -2.3841858e-07, 0, 0.54998744, 0, 2.3841858e-07, 0, 0.5500001, 0, 0, 0)
 
 [node name="Duck2" parent="Zone/Rollables/Jail/Duck Wall" unique_id=1640217043 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(0.55, 0, -2.3841858e-07, 0, 0.5499876, 0, 2.3841858e-07, 0, 0.55, -2.831129, 2.3841858e-07, -0.098869324)
+transform = Transform3D(0.5500001, 0, -2.3841858e-07, 0, 0.54998744, 0, 2.3841858e-07, 0, 0.5500001, -2.831129, 2.3841858e-07, -0.098869324)
 
 [node name="Candy Cane" parent="Zone/Rollables/Jail/Duck Wall" unique_id=1471626271 instance=ExtResource("5_fqft0")]
-transform = Transform3D(-5.9604645e-08, 0.75000006, -3.2783575e-08, 0, -3.278354e-08, -0.7500081, -0.75000006, -5.9604645e-08, 8.881784e-15, -2.6442204, 0.93, -0.73557854)
+transform = Transform3D(-5.9604645e-08, 0.75000006, -3.2783575e-08, 0, -3.2783515e-08, -0.7500077, -0.75000006, -5.9604645e-08, 8.881784e-15, -2.6442204, 0.93, -0.73557854)
 
 [node name="Duck Wall3" type="Node3D" parent="Zone/Rollables/Jail" unique_id=141817605]
 transform = Transform3D(-0.58739, 0, -0.8093041, 0, 1, 0, 0.8093041, 0, -0.58739, 4.168, 0, 26.28)
 
 [node name="Candy Cane" parent="Zone/Rollables/Jail/Duck Wall3" unique_id=430505285 instance=ExtResource("5_fqft0")]
-transform = Transform3D(-2.0861626e-07, 0.75, -3.278357e-08, 0, -3.2784275e-08, -0.75002456, -0.75, -2.0861626e-07, 1.5987212e-14, -2.6442184, 0.93, -0.7355766)
+transform = Transform3D(-1.7881393e-07, 0.74999994, -3.2783568e-08, 0, -3.2784286e-08, -0.7500249, -0.74999994, -1.7881393e-07, 1.5987212e-14, -2.6442184, 0.93, -0.7355766)
 
 [node name="Duck" parent="Zone/Rollables/Jail/Duck Wall3" unique_id=15990991 instance=ExtResource("10_nsjcu")]
 transform = Transform3D(0.55, 0, 2.3841858e-07, 0, 0.5500036, 0, -2.3841858e-07, 0, 0.55, 0, 0, 0)
@@ -242,25 +258,25 @@ transform = Transform3D(0.55, 0, 2.3841858e-07, 0, 0.5500036, 0, -2.3841858e-07,
 transform = Transform3D(-0.0019374788, 0, -0.9999982, 0, 1, 0, 0.9999982, 0, -0.0019374788, 6.269, 0, 22.701)
 
 [node name="Candy Cane" parent="Zone/Rollables/Jail/Duck Wall4" unique_id=190993313 instance=ExtResource("5_fqft0")]
-transform = Transform3D(-5.7625584e-08, 0.75, -3.278281e-08, 0, -3.278281e-08, -0.74998766, -0.75, -5.7625584e-08, -1.311451e-15, -2.643587, 0.93, -0.7356858)
+transform = Transform3D(-5.8091246e-08, 0.75000006, -3.27828e-08, 0, -3.27828e-08, -0.7499875, -0.75000006, -5.8091246e-08, -1.3600232e-15, -2.643587, 0.93, -0.73568916)
 
 [node name="Duck" parent="Zone/Rollables/Jail/Duck Wall4" unique_id=2004142753 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(0.55, 0, -4.7381036e-08, 0, 0.55, 0, 4.7381036e-08, 0, 0.55, 0, 0, 0)
+transform = Transform3D(0.55, 0, -4.8195943e-08, 0, 0.55, 0, 4.8195943e-08, 0, 0.55, 0, 0, 0)
 
 [node name="Duck2" parent="Zone/Rollables/Jail/Duck Wall4" unique_id=1320004524 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(0.55, 0, -4.7381036e-08, 0, 0.55, 0, 4.7381036e-08, 0, 0.55, -2.8311272, 2.3841858e-07, -0.09906769)
+transform = Transform3D(0.55, 0, -4.8195943e-08, 0, 0.55, 0, 4.8195943e-08, 0, 0.55, -2.8311272, 2.3841858e-07, -0.099071026)
 
 [node name="Duck Wall5" type="Node3D" parent="Zone/Rollables/Jail" unique_id=2124047860]
 transform = Transform3D(0.40156442, 0, 0.91583085, 0, 1, 0, -0.91583085, 0, 0.40156442, -5.634, 0, 17.121)
 
 [node name="Candy Cane" parent="Zone/Rollables/Jail/Duck Wall5" unique_id=4652424 instance=ExtResource("5_fqft0")]
-transform = Transform3D(5.9604645e-08, 0.75000006, -3.278307e-08, 0, -3.2782093e-08, -0.7499758, -0.75000006, 5.9604645e-08, -9.148238e-14, -2.6442223, 0.93, -0.7355757)
+transform = Transform3D(5.9604645e-08, 0.75000006, -3.278307e-08, 0, -3.278207e-08, -0.7499754, -0.75000006, 5.9604645e-08, -9.148238e-14, -2.6442223, 0.93, -0.7355757)
 
 [node name="Duck" parent="Zone/Rollables/Jail/Duck Wall5" unique_id=943308250 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(0.5500001, 0, -2.9802322e-08, 0, 0.54997545, 0, 2.9802322e-08, 0, 0.5500001, 0, 0, 0)
+transform = Transform3D(0.5500001, 0, -2.9802322e-08, 0, 0.54997504, 0, 2.9802322e-08, 0, 0.5500001, 0, 0, 0)
 
 [node name="Duck2" parent="Zone/Rollables/Jail/Duck Wall5" unique_id=770089745 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(0.5500001, 0, -2.9802322e-08, 0, 0.54997545, 0, 2.9802322e-08, 0, 0.5500001, -2.831129, 2.3841858e-07, -0.09887171)
+transform = Transform3D(0.5500001, 0, -2.9802322e-08, 0, 0.54997504, 0, 2.9802322e-08, 0, 0.5500001, -2.831129, 2.3841858e-07, -0.09887171)
 
 [node name="Duck Wall6" type="Node3D" parent="Zone/Rollables/Jail" unique_id=756647066]
 transform = Transform3D(0.7594758, 0, 0.6505355, 0, 1, 0, -0.6505355, 0, 0.7594758, -2.703, 0, 14.234)
@@ -281,13 +297,13 @@ transform = Transform3D(0.55, 0, 5.9604645e-08, 0, 0.55, 0, -5.9604645e-08, 0, 0
 transform = Transform3D(-0.9606725, -0.002279442, 0.27767467, -0.0026666438, 0.99999595, -0.0010167393, -0.27767122, -0.0017172329, -0.96067464, -3.152, 0, 25.538)
 
 [node name="Candy Cane" parent="Zone/Rollables/Jail/Duck Wall2" unique_id=1951410539 instance=ExtResource("5_fqft0")]
-transform = Transform3D(5.8859587e-06, 0.7499982, -5.820766e-09, 2.6775524e-08, 1.1641532e-10, -0.74998647, -0.74999994, -1.937151e-07, -5.47152e-09, -2.644215, 0.9299679, -0.73552895)
+transform = Transform3D(5.8859587e-06, 0.7499982, -5.4133125e-09, 2.6775524e-08, 2.910383e-11, -0.7499863, -0.75, -1.937151e-07, -5.355105e-09, -2.644215, 0.92996746, -0.73552895)
 
 [node name="Duck" parent="Zone/Rollables/Jail/Duck Wall2" unique_id=485306546 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(0.55, -2.8900104e-08, -5.9604645e-08, 6.947084e-08, 0.55000204, 3.3760443e-09, -1.937151e-07, -2.3283064e-09, 0.5499997, 0, 0, 0)
+transform = Transform3D(0.55, -2.8900104e-08, -5.9604645e-08, 7.110066e-08, 0.55000204, 3.783498e-09, -1.937151e-07, -2.3283064e-09, 0.5499997, 0, 0, 0)
 
 [node name="Duck2" parent="Zone/Rollables/Jail/Duck Wall2" unique_id=270077958 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(0.55, -2.8900104e-08, -5.9604645e-08, 6.947084e-08, 0.55000204, 3.3760443e-09, -1.937151e-07, -2.3283064e-09, 0.5499997, -2.83111, 2.1979213e-07, -0.09874725)
+transform = Transform3D(0.55, -2.8900104e-08, -5.9604645e-08, 7.110066e-08, 0.55000204, 3.783498e-09, -1.937151e-07, -2.3283064e-09, 0.5499997, -2.83111, 2.1979213e-07, -0.09874725)
 
 [node name="Candy Jar" parent="Zone/Rollables/Jail" unique_id=1221359280 instance=ExtResource("9_nsjcu")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -8.103, 0, 21.120003)
@@ -375,7 +391,7 @@ mode = 1
 transform = Transform3D(-7.1613107e-07, 5.014406e-07, 20, 11.405959, 16.428759, -3.4941527e-09, -16.428759, 11.405959, -8.7422785e-07, -33.182335, 5.7430267, 8.996789)
 
 [node name="Teddy Bear" parent="Zone/Rollables" parent_id_path=PackedInt32Array(1418971655, 1164383247) index="7" unique_id=462479988 instance=ExtResource("7_wyq5o")]
-transform = Transform3D(0.53804183, 0, 0.23718128, 0, 0.5879999, 0, -0.23718128, 0, 0.53804183, -33.374, 11.546229, -24.160797)
+transform = Transform3D(0.5380419, 0, 0.2371813, 0, 0.58799994, 0, -0.2371813, 0, 0.5380419, -33.374, 11.546229, -24.160797)
 
 [node name="Under Bed" type="Node3D" parent="Zone/Rollables" parent_id_path=PackedInt32Array(1418971655, 1164383247) index="8" unique_id=1044873030]
 
@@ -389,7 +405,7 @@ transform = Transform3D(0.32997784, 0, -0.6735092, 0, 0.74999994, 0, 0.6735092, 
 transform = Transform3D(-0.4445478, 0, -0.6040507, 0, 0.74999994, 0, 0.6040507, 0, -0.4445478, -20.54829, 0.32964468, -3.2840822)
 
 [node name="Cube19" parent="Zone/Rollables/Under Bed" unique_id=635074913 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368544, 0, 0.6333346, 0, -0.012368544, 0, 0.6332125, -20.450996, 0.33786607, -4.3331537)
+transform = Transform3D(0.6332125, 0, 0.012368548, 0, 0.6333346, 0, -0.012368548, 0, 0.6332125, -20.450996, 0.33786607, -4.3331537)
 
 [node name="Recolor" parent="Zone/Rollables/Under Bed/Cube19" unique_id=362859027 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -399,7 +415,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube18" parent="Zone/Rollables/Under Bed" unique_id=92411045 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368544, 0, 0.6333346, 0, -0.012368544, 0, 0.6332125, -20.450996, 0.33786607, -2.6445994)
+transform = Transform3D(0.6332125, 0, 0.012368548, 0, 0.6333346, 0, -0.012368548, 0, 0.6332125, -20.450996, 0.33786607, -2.6445994)
 
 [node name="Recolor" parent="Zone/Rollables/Under Bed/Cube18" unique_id=835980538 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -409,7 +425,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube20" parent="Zone/Rollables/Under Bed" unique_id=740039327 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368544, 0, 0.6333346, 0, -0.012368544, 0, 0.6332125, -20.450996, 0.33786607, -6.052193)
+transform = Transform3D(0.6332125, 0, 0.012368548, 0, 0.6333346, 0, -0.012368548, 0, 0.6332125, -20.450996, 0.33786607, -6.052193)
 
 [node name="Recolor" parent="Zone/Rollables/Under Bed/Cube20" unique_id=1664591378 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -419,7 +435,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube21" parent="Zone/Rollables/Under Bed" unique_id=836432986 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368544, 0, 0.6333346, 0, -0.012368544, 0, 0.6332125, -20.450996, 0.33786607, -6.052193)
+transform = Transform3D(0.6332125, 0, 0.012368548, 0, 0.6333346, 0, -0.012368548, 0, 0.6332125, -20.450996, 0.33786607, -6.052193)
 
 [node name="Recolor" parent="Zone/Rollables/Under Bed/Cube21" unique_id=1993701590 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -429,7 +445,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube22" parent="Zone/Rollables/Under Bed" unique_id=1460163367 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368544, 0, 0.6333346, 0, -0.012368544, 0, 0.6332125, -20.678701, 0.33786607, -8.353322)
+transform = Transform3D(0.6332125, 0, 0.012368548, 0, 0.6333346, 0, -0.012368548, 0, 0.6332125, -20.678701, 0.33786607, -8.353322)
 
 [node name="Recolor" parent="Zone/Rollables/Under Bed/Cube22" unique_id=1727235470 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -468,7 +484,7 @@ transform = Transform3D(0.24319398, 0, -0.14276096, 0, 0.282, 0, 0.14276096, 0, 
 transform = Transform3D(1, 0, 1.8626451e-09, 0, 1, 0, -1.8626451e-09, 0, 1, 0, 0, 0)
 
 [node name="Cube4" parent="Zone/Rollables/Front Floor" unique_id=582903720 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368543, 0, 0.6333346, 0, -0.012368543, 0, 0.6332125, 11.817838, 2.4, -10.935043)
+transform = Transform3D(0.6332125, 0, 0.012368547, 0, 0.6333346, 0, -0.012368547, 0, 0.6332125, 11.817838, 2.4, -10.935043)
 
 [node name="Fall" parent="Zone/Rollables/Front Floor/Cube4" unique_id=716713753 instance=ExtResource("19_4gmba")]
 
@@ -529,7 +545,7 @@ mode = 1
 [node name="Fall" parent="Zone/Rollables/Front Floor/Cube13" unique_id=2053937464 instance=ExtResource("19_4gmba")]
 
 [node name="Cube11" parent="Zone/Rollables/Front Floor" unique_id=893743064 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, -2.9491923e-10, 0.012368545, 0.0008897008, 0.63169473, -0.04554879, -0.012336506, 0.04555734, 0.6315726, 11.077691, -9.536743e-07, -11.032037)
+transform = Transform3D(0.6332125, -2.9491923e-10, 0.012368549, 0.000889701, 0.63169473, -0.04554879, -0.012336507, 0.04555734, 0.6315726, 11.077691, -9.536743e-07, -11.032037)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube11" unique_id=227509160 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -542,7 +558,7 @@ mode = 1
 transform = Transform3D(1.5786464, 0, -0.030835222, 0, 1.5789474, 0, 0.030835222, 0, 1.5786464, -17.827932, 1.5058016e-06, 17.074099)
 
 [node name="Cube12" parent="Zone/Rollables/Front Floor" unique_id=1264281751 instance=ExtResource("18_au646")]
-transform = Transform3D(0.31847417, 0, -0.54743516, 0, 0.6333333, 0, 0.54743516, 0, 0.31847417, 11.532082, 0.6157303, -11.030106)
+transform = Transform3D(0.3184742, 0, -0.5474352, 0, 0.6333334, 0, 0.5474352, 0, 0.3184742, 11.532082, 0.6157303, -11.030106)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube12" unique_id=1184972815 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -552,7 +568,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube14" parent="Zone/Rollables/Front Floor" unique_id=2047293430 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368543, 0, 0.6333346, 0, -0.012368543, 0, 0.6332125, -10.446583, -9.536743e-07, -17.953892)
+transform = Transform3D(0.6332125, 0, 0.012368547, 0, 0.6333346, 0, -0.012368547, 0, 0.6332125, -10.446583, -9.536743e-07, -17.953892)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube14" unique_id=1641579266 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -644,7 +660,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube6" parent="Zone/Rollables/Front Floor" unique_id=702316008 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368543, 0, 0.6333346, 0, -0.012368543, 0, 0.6332125, -10.190424, -9.536743e-07, -11.962656)
+transform = Transform3D(0.6332125, 0, 0.012368547, 0, 0.6333346, 0, -0.012368547, 0, 0.6332125, -10.190424, -9.536743e-07, -11.962656)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube6" unique_id=1313224842 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -654,7 +670,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube18" parent="Zone/Rollables/Front Floor" unique_id=1490053164 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -30.0648, 11.444057, -16.034828)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -30.0648, 11.444057, -16.034828)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube18" unique_id=36065777 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -664,7 +680,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube19" parent="Zone/Rollables/Front Floor" unique_id=606895848 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -25.760153, 11.444057, -14.96306)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -25.760153, 11.444057, -14.96306)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube19" unique_id=1715145454 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -674,7 +690,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube20" parent="Zone/Rollables/Front Floor" unique_id=420317720 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -28.547787, 11.444057, -14.466841)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -28.547787, 11.444057, -14.466841)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube20" unique_id=949125392 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -684,7 +700,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube21" parent="Zone/Rollables/Front Floor" unique_id=173088369 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -28.623266, 11.444057, -16.117582)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -28.623266, 11.444057, -16.117582)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube21" unique_id=1763892473 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -694,7 +710,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube22" parent="Zone/Rollables/Front Floor" unique_id=503995049 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -27.339354, 11.444057, -16.176289)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -27.339354, 11.444057, -16.176289)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube22" unique_id=1910309184 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -704,7 +720,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube23" parent="Zone/Rollables/Front Floor" unique_id=231662408 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -26.632463, 11.444057, -16.20861)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -26.632463, 11.444057, -16.20861)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube23" unique_id=1113308234 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -714,7 +730,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube24" parent="Zone/Rollables/Front Floor" unique_id=2004461387 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -25.919102, 11.444057, -16.241228)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -25.919102, 11.444057, -16.241228)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube24" unique_id=1777193795 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -724,7 +740,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube25" parent="Zone/Rollables/Front Floor" unique_id=803213448 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -26.540392, 11.444057, -15.50993)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -26.540392, 11.444057, -15.50993)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube25" unique_id=1221186977 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -734,7 +750,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube26" parent="Zone/Rollables/Front Floor" unique_id=1953845909 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -26.513807, 11.444057, -14.928598)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -26.513807, 11.444057, -14.928598)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube26" unique_id=993711289 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -744,7 +760,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube27" parent="Zone/Rollables/Front Floor" unique_id=382535386 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -27.28137, 11.444057, -14.893503)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -27.28137, 11.444057, -14.893503)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube27" unique_id=1371349228 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -754,7 +770,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube28" parent="Zone/Rollables/Front Floor" unique_id=1816420621 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -29.27192, 11.444057, -15.238236)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -29.27192, 11.444057, -15.238236)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube28" unique_id=1298007596 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -764,7 +780,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube29" parent="Zone/Rollables/Front Floor" unique_id=1262629142 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -28.584497, 11.444057, -15.269667)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -28.584497, 11.444057, -15.269667)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube29" unique_id=1839724101 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -774,7 +790,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube30" parent="Zone/Rollables/Front Floor" unique_id=932809270 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -30.028667, 11.444057, -15.244574)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -30.028667, 11.444057, -15.244574)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube30" unique_id=1876780566 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -784,7 +800,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube31" parent="Zone/Rollables/Front Floor" unique_id=1627268394 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6319867, 0, 0.041278556, 0, 0.63333315, 0, -0.041278556, 0, 0.6319867, -29.992687, 11.444057, -14.457705)
+transform = Transform3D(0.63198674, 0, 0.04127856, 0, 0.6333332, 0, -0.04127856, 0, 0.63198674, -29.992687, 11.444057, -14.457705)
 
 [node name="Recolor" parent="Zone/Rollables/Front Floor/Cube31" unique_id=796175633 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -829,7 +845,7 @@ transform = Transform3D(-0.10106436, 0, 0.26326793, 0, 0.282, 0, -0.26326793, 0,
 [node name="Spin" parent="Zone/Rollables/Side Floor/Fidget Spinner4" unique_id=1097705397 instance=ExtResource("19_up8i4")]
 
 [node name="Cube24" parent="Zone/Rollables/Side Floor" unique_id=1778449296 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368544, 0, 0.6333346, 0, -0.012368544, 0, 0.6332125, -30.908997, -9.536743e-07, 6.489622)
+transform = Transform3D(0.6332125, 0, 0.012368548, 0, 0.6333346, 0, -0.012368548, 0, 0.6332125, -30.908997, -9.536743e-07, 6.489622)
 
 [node name="Recolor" parent="Zone/Rollables/Side Floor/Cube24" unique_id=2143390993 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -839,7 +855,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube26" parent="Zone/Rollables/Side Floor" unique_id=2065177245 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368544, 0, 0.6333346, 0, -0.012368544, 0, 0.6332125, -26.112555, -9.536743e-07, 2.0710802)
+transform = Transform3D(0.6332125, 0, 0.012368548, 0, 0.6333346, 0, -0.012368548, 0, 0.6332125, -26.112555, -9.536743e-07, 2.0710802)
 
 [node name="Recolor" parent="Zone/Rollables/Side Floor/Cube26" unique_id=525668437 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -849,7 +865,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube27" parent="Zone/Rollables/Side Floor" unique_id=693508743 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368544, 0, 0.6333346, 0, -0.012368544, 0, 0.6332125, -28.392553, -9.536743e-07, 7.6535063)
+transform = Transform3D(0.6332125, 0, 0.012368548, 0, 0.6333346, 0, -0.012368548, 0, 0.6332125, -28.392553, -9.536743e-07, 7.6535063)
 
 [node name="Recolor" parent="Zone/Rollables/Side Floor/Cube27" unique_id=943905306 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -859,7 +875,7 @@ scale = 0.038
 mode = 1
 
 [node name="Cube28" parent="Zone/Rollables/Side Floor" unique_id=197537449 instance=ExtResource("18_au646")]
-transform = Transform3D(0.6332125, 0, 0.012368544, 0, 0.6333346, 0, -0.012368544, 0, 0.6332125, -28.392553, -9.536743e-07, 7.6535063)
+transform = Transform3D(0.6332125, 0, 0.012368548, 0, 0.6333346, 0, -0.012368548, 0, 0.6332125, -28.392553, -9.536743e-07, 7.6535063)
 
 [node name="Recolor" parent="Zone/Rollables/Side Floor/Cube28" unique_id=1676189784 instance=ExtResource("19_3w3u0")]
 shift_amount = -135.0
@@ -902,16 +918,16 @@ arc_used = 180.0
 rotation_style = 1
 
 [node name="Paper Airplane" parent="Zone/Rollables/Orbit" unique_id=998672153 instance=ExtResource("17_8ymno")]
-transform = Transform3D(-4.0781742e-09, 0.019589309, -0.004032324, 0.020000001, 4.9105893e-09, -2.910383e-10, -5.2386895e-10, -0.0040323287, -0.019589271, 10.000006, -3.8146973e-06, -4.7683716e-07)
+transform = Transform3D(-1.5386377e-09, 0.019589309, -0.0040323227, 0.020000001, 1.5099593e-09, -2.9604288e-10, 1.4468392e-11, -0.0040323297, -0.019589273, 10.000001, 0, 0)
 
 [node name="Paper Airplane2" parent="Zone/Rollables/Orbit" unique_id=1072863985 instance=ExtResource("17_8ymno")]
-transform = Transform3D(-4.1618478e-09, 0.0066760248, -0.018852867, 0.020000001, 1.8480932e-09, -4.8748916e-10, -9.0221874e-10, -0.018852852, -0.006676028, 7.071066, 0, -7.07107)
+transform = Transform3D(5.7857447e-10, 0.0066760243, -0.018852865, 0.020000001, -8.742271e-10, 3.04204e-10, -7.2254136e-10, -0.018852854, -0.006676029, 7.0710664, 0, -7.071068)
 
 [node name="Paper Airplane3" parent="Zone/Rollables/Orbit" unique_id=453945651 instance=ExtResource("17_8ymno")]
-transform = Transform3D(-3.8162398e-09, -0.004228101, -0.019548234, 0.020000001, -3.245077e-09, -4.656613e-09, -3.8417056e-09, -0.019548217, 0.004228104, -1.9669533e-06, -2.861023e-06, -10)
+transform = Transform3D(-4.897064e-10, -0.0042281016, -0.019548243, 0.020000001, -3.2584533e-09, 2.0373778e-10, -3.2278409e-09, -0.01954822, 0.0042281062, -7.748604e-07, -9.536743e-07, -10)
 
 [node name="Paper Airplane4" parent="Zone/Rollables/Orbit" unique_id=205413831 instance=ExtResource("17_8ymno")]
-transform = Transform3D(-7.4287527e-09, -0.013791124, -0.014484651, 0.020000003, -6.504706e-09, -1.899025e-09, -2.401066e-09, -0.014484614, 0.0137911495, -7.071073, -7.6293945e-06, -7.0710697)
+transform = Transform3D(-2.0484083e-09, -0.013791115, -0.014484648, 0.020000003, -3.2584089e-09, 2.7401928e-10, -2.5487985e-09, -0.014484611, 0.0137911495, -7.0710673, -1.9073486e-06, -7.071068)
 
 [node name="Orbit2" parent="Zone/Rollables" parent_id_path=PackedInt32Array(1418971655, 1164383247) index="13" unique_id=579826283 instance=ExtResource("16_ywqpv")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -2.188, 0, 16.410522)
@@ -919,16 +935,16 @@ radius = 0.9
 speed = -0.1
 
 [node name="Duck" parent="Zone/Rollables/Orbit2" unique_id=1848722363 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(0.54999995, 0, 0, 0, 0.55002415, 0, 0, 0, 0.54999995, 17.999987, 0, 0)
+transform = Transform3D(0.54999995, 0, 0, 0, 0.55002457, 0, 0, 0, 0.54999995, 17.999996, 0, 0)
 
 [node name="Duck2" parent="Zone/Rollables/Orbit2" unique_id=1818557030 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(-2.404127e-08, 0, 0.54999995, 0, 0.55002415, 0, -0.54999995, 0, -2.404127e-08, -7.1525574e-07, 0, -17.999987)
+transform = Transform3D(-2.4041261e-08, 0, 0.54999995, 0, 0.55002457, 0, -0.54999995, 0, -2.4041261e-08, -7.1525574e-07, 0, -17.999996)
 
 [node name="Duck3" parent="Zone/Rollables/Orbit2" unique_id=2120878215 instance=ExtResource("10_nsjcu")]
-transform = Transform3D(-0.54999995, 0, -8.304768e-08, 0, 0.55002415, 0, 8.304768e-08, 0, -0.54999995, -17.999987, 0, 1.9073486e-06)
+transform = Transform3D(-0.54999995, 0, -8.304768e-08, 0, 0.55002457, 0, 8.304768e-08, 0, -0.54999995, -17.999996, 0, 1.9073486e-06)
 
 [node name="Toy Car" parent="Zone/Rollables/Orbit2" unique_id=1309781003 instance=ExtResource("19_pvnhs")]
-transform = Transform3D(-1.2239192e-08, 0, -0.27999997, 0, 0.28001207, 0, 0.27999997, 0, -1.2239192e-08, 2.3841858e-07, 0, 17.999992)
+transform = Transform3D(-1.2239187e-08, 0, -0.27999997, 0, 0.28001228, 0, 0.27999997, 0, -1.2239187e-08, 2.3841858e-07, 0, 17.999996)
 
 [node name="Orbit3" parent="Zone/Rollables" parent_id_path=PackedInt32Array(1418971655, 1164383247) index="14" unique_id=1901265476 instance=ExtResource("16_ywqpv")]
 transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1, -6.8545475, 0, -14.903732)
@@ -942,7 +958,7 @@ transform = Transform3D(0.28, 0, -8.34465e-09, 0, 0.28, 0, 8.34465e-09, 0, 0.28,
 transform = Transform3D(-0.14000002, 0, 0.2424871, 0, 0.28, 0, -0.2424871, 0, -0.14000002, -4.2499995, 0, -7.3612156)
 
 [node name="Toy Car3" parent="Zone/Rollables/Orbit3" unique_id=752989912 instance=ExtResource("19_pvnhs")]
-transform = Transform3D(-0.13999996, 0, -0.24248715, 0, 0.27999997, 0, 0.24248715, 0, -0.13999996, -4.2500005, 0, 7.3612137)
+transform = Transform3D(-0.13999996, 0, -0.24248715, 0, 0.27999997, 0, 0.24248715, 0, -0.13999996, -4.2499995, 0, 7.361216)
 
 [node name="Spawnpoint" parent="Zone" index="2" unique_id=430355448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.814, 0.5, 19.406)

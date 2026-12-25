@@ -14,14 +14,18 @@ func start_ending(mode):
 		anim.play("ShowResults")
 		await get_tree().create_timer(0.5).timeout
 		
-		await get_node("Intro Dialogue").trigger()
+		await show_end_dialogue(get_node("Intro Dialogue"))
 		contents.visible = true
 
-		await rank.get_node("Rank Dialogue").trigger()
-		await get_node("Other Dialogue").trigger()
-		await rank.get_node("Final Dialouge").trigger()
+		await show_end_dialogue(rank.get_node("Rank Dialogue"))
+		await show_end_dialogue(get_node("Other Dialogue"))
+		await show_end_dialogue(rank.get_node("Final Dialouge"))
 		UI.get_node("PauseMenu")._main_menu_btn_pressed()
 		results.visible = false
+
+func show_end_dialogue(dialogue : Trigger):
+	dialogue.trigger()
+	await dialogue.finished
 
 func choose_rank(mode):
 	for rank in get_node("Ranks").get_children():
