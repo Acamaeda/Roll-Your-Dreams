@@ -46,7 +46,9 @@ Also, if a value is left blank it keeps the Rollable's original value.
 
 ## Setting up the timer, goals, and other score values
 
-All of this is related to the Level Rules, which has its own page.
+All of this is related to the Level Rules, which has its [own page](Guide/Stuff in levels/Level Rules.md).
+
+You can also set the end-of-level dialogue and give the player a rank for how well they did, read about that [here][own page](Guide/Stuff in levels/Ending.md).
 
 ## Making larger levels
 
