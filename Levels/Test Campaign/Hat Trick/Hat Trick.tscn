@@ -34,13 +34,9 @@ map_scale = 0.02
 
 [node name="Objects" parent="Level Control/Counters" parent_id_path=PackedInt32Array(574180729, 398504699) index="2" unique_id=1899904356]
 countdown = false
-object_values = Dictionary[String, float]({})
 
 [node name="AudioStreamPlayer" parent="Level Control/Music" parent_id_path=PackedInt32Array(574180729, 2076520794) index="0" unique_id=203116786]
 bus = &"Music"
-
-[node name="ShowDialogue" parent="Level Control/Ending" parent_id_path=PackedInt32Array(574180729, 1530570587) index="0" unique_id=1622087298]
-dialogue = Array[String](["You did it! And in %time too!", "Join the Discord to learn how to make your own levels!", "There's no proper ending screen yet, so let's go back to the main menu."])
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1231630966]
 transform = Transform3D(0.99997354, 0, -0.0072779586, 0.0060000415, -0.5659891, 0.8243909, -0.004119245, -0.8244127, -0.5659741, -12.963337, 14.23407, 3.0084782)
@@ -49,7 +45,7 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=1155221902 instance=ExtResource("3_mu3rc")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 75.7765, 0)
 
-[node name="Collector" parent="Player" index="4" unique_id=1608999626]
+[node name="Collector" parent="Player" index="1" unique_id=745562551]
 growth_mult = 2.0
 
 [node name="Zone" parent="." unique_id=1418971655 instance=ExtResource("4_yycrg")]
@@ -67,5 +63,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.814, 0.5, 19.406)
 
 [editable path="Level Control"]
+[editable path="Level Control/End of Level"]
+[editable path="Level Control/End of Level/Ranks/S Rank"]
 [editable path="Player"]
 [editable path="Zone"]
