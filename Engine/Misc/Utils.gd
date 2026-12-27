@@ -84,3 +84,15 @@ func compare_with_weighted_negative(a, b):
 	if (b < 0):
 		b = b *-5
 	return a > b
+	
+func check_condition(value, mode, target):
+	match mode:
+		0:
+			return value > target
+		1:
+			return value < target
+		2:
+			return value >= target
+		3:
+			return value <= target
+		4: return value == target

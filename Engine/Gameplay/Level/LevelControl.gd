@@ -30,4 +30,4 @@ func end_level(_mode = 0):
 	if (_mode == Utils.endings.LOSE):
 		get_node("Bad Ending").trigger()
 	else:
-		get_node("Ending").trigger()
+		get_node("End of Level").start_ending(_mode)

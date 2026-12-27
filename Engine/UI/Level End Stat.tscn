@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bexp5pdldd855"]
+
+[ext_resource type="Theme" uid="uid://cpqt1hqsijy37" path="res://addons/PackedUi/default_theme.tres" id="1_sxbbr"]
+
+[node name="Stat" type="HBoxContainer" unique_id=1236697689]
+custom_minimum_size = Vector2(0, 40)
+theme_override_constants/separation = 0
+
+[node name="space" type="Control" parent="." unique_id=1639926738]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="." unique_id=696476445]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_sxbbr")
+theme_type_variation = &"LargePopupTitle"
+bbcode_enabled = true
+text = "title goes here"
+scroll_active = false

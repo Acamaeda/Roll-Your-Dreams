@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dtjfe0rgt37rb"]
+
+[ext_resource type="Script" uid="uid://cwyvxkpplanku" path="res://Engine/Events/Triggers/Trigger.gd" id="1_3sa4m"]
+[ext_resource type="Script" uid="uid://bc72hsfdx2fxn" path="res://Engine/Gameplay/Level/Ending.gd" id="1_msu0k"]
+[ext_resource type="PackedScene" uid="uid://cc161gdtqu1n3" path="res://The stuff you use/Events/Actions/ShowDialogue.tscn" id="2_msu0k"]
+[ext_resource type="PackedScene" uid="uid://bbvqqcd72qlsj" path="res://Engine/Gameplay/Level/Rank.tscn" id="4_qnpp1"]
+
+[node name="End of Level" type="Node" unique_id=665913010]
+script = ExtResource("1_msu0k")
+
+[node name="Intro Dialogue" type="Node" parent="." unique_id=543009975]
+script = ExtResource("1_3sa4m")
+repeatable = true
+metadata/_custom_type_script = "uid://cwyvxkpplanku"
+
+[node name="ShowDialogue" parent="Intro Dialogue" unique_id=1622087298 instance=ExtResource("2_msu0k")]
+dialogue = Array[String](["Let's see how you did!"])
+
+[node name="Other Dialogue" type="Node" parent="." unique_id=1193955239]
+script = ExtResource("1_3sa4m")
+repeatable = true
+metadata/_custom_type_script = "uid://cwyvxkpplanku"
+
+[node name="Ranks" type="Node" parent="." unique_id=1744739119]
+
+[node name="S Rank" parent="Ranks" unique_id=360858008 instance=ExtResource("4_qnpp1")]
+
+[editable path="Ranks/S Rank"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bbvqqcd72qlsj"]
+
+[ext_resource type="Script" uid="uid://cjpqfasbgyh5a" path="res://Engine/Gameplay/Level/Rank.gd" id="1_68wd1"]
+[ext_resource type="Script" uid="uid://cwyvxkpplanku" path="res://Engine/Events/Triggers/Trigger.gd" id="2_4tcf2"]
+[ext_resource type="PackedScene" uid="uid://cc161gdtqu1n3" path="res://The stuff you use/Events/Actions/ShowDialogue.tscn" id="3_pdm7q"]
+
+[node name="S Rank" type="Node" unique_id=360858008]
+script = ExtResource("1_68wd1")
+
+[node name="Rank Dialogue" type="Node" parent="." unique_id=544504576]
+script = ExtResource("2_4tcf2")
+repeatable = true
+metadata/_custom_type_script = "uid://cwyvxkpplanku"
+
+[node name="ShowDialogue" parent="Rank Dialogue" unique_id=1622087298 instance=ExtResource("3_pdm7q")]
+dialogue = Array[String](["Wow! You got a lot of stuff!"])
+
+[node name="Final Dialouge" type="Node" parent="." unique_id=2111304384]
+script = ExtResource("2_4tcf2")
+repeatable = true
+metadata/_custom_type_script = "uid://cwyvxkpplanku"

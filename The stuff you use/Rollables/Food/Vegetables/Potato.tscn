@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dn5i0whxxykod"]
+
+[ext_resource type="Script" uid="uid://dx6eyklyhmrga" path="res://Engine/Gameplay/Rollable/rollable.gd" id="1_i1x3o"]
+[ext_resource type="PackedScene" uid="uid://bevfwdg1xrx76" path="res://Assets/3d/Blender3D/Potato/simple_potato.glb" id="3_8evss"]
+[ext_resource type="PackedScene" uid="uid://c42nqdb3cx7vk" path="res://Engine/Gameplay/Rollable/RollupSound.tscn" id="6_ssah8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8evss"]
+radius = 1.22
+height = 4.6000977
+
+[node name="Potato" type="StaticBody3D" unique_id=1036713240]
+collision_layer = 4
+collision_mask = 271
+
+[node name="SimpleCollision" type="Area3D" parent="." unique_id=217394888]
+
+[node name="DetailedCollision" type="Area3D" parent="." unique_id=1220416271]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=871267849]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.022, 1.21, 0)
+shape = SubResource("CapsuleShape3D_8evss")
+
+[node name="Rollable" type="Node" parent="." unique_id=2084382761]
+script = ExtResource("1_i1x3o")
+object_name = "Potato"
+description = "A brown lump that can become many delicious things."
+creator = "Blender3D"
+link = "https://sketchfab.com/3d-models/simple-potato-62682d8843bc4e0bb7c15dc998d4e638"
+base_size = 0.1
+model_scale = 0.03048
+max_dimension = 5.0
+center_height = 1.21
+
+[node name="RollupSound" parent="." unique_id=637469916 instance=ExtResource("6_ssah8")]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1478339724 instance=ExtResource("3_8evss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2104979, 0)

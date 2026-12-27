@@ -14,6 +14,12 @@ func _ready() -> void:
 func trigger():
 	if (active):
 		return
+	
+	if get_child_count() == 0:
+		await get_tree().create_timer(0.1).timeout
+		finished.emit()
+		return
+		
 	active = true
 	condition_failed = false
 	
@@ -39,8 +45,8 @@ func check_done():
 			if child.active:
 				return
 		active = false
+		finished.emit()
 		if get_parent() is Trigger:
-			finished.emit()
 			return
 		if !repeatable:
 			queue_free()

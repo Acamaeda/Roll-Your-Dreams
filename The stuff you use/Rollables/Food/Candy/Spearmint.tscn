@@ -100,7 +100,7 @@ part_of_subscene = true
 [node name="Peppermint" parent="." unique_id=2102636189 instance=ExtResource("2_ao0om")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0.23, 0)
 
-[node name="Peppermint_Twist_1_002" parent="Peppermint/Candy/Peppermint_Candy_Twist/Red_002" parent_id_path=PackedInt32Array(2102636189, 968383584) index="0" unique_id=580466939]
+[node name="Peppermint_Twist_1_002" parent="Peppermint/Candy/Peppermint_Candy_Twist/Red_002" parent_id_path=PackedInt32Array(2102636189, 968383584) index="0" unique_id=571158814]
 mesh = SubResource("ArrayMesh_6oagu")
 surface_material_override/0 = SubResource("StandardMaterial3D_th0qd")
 
