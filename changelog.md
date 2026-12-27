@@ -3,6 +3,7 @@
 #0.6
 - Added end-of-level screen.
 - Update Godot to 4.8
+- Added a few random objects.
 - Fixed player animation snapping between stopped and moving.
 - Fixed some event-related bugs.
 

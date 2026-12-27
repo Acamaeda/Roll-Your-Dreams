@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dpf22vhfa6n6"]
+
+[ext_resource type="Script" uid="uid://dx6eyklyhmrga" path="res://Engine/Gameplay/Rollable/rollable.gd" id="1_kjmm4"]
+[ext_resource type="PackedScene" uid="uid://c42nqdb3cx7vk" path="res://Engine/Gameplay/Rollable/RollupSound.tscn" id="2_t7qmc"]
+[ext_resource type="PackedScene" uid="uid://2ea2fd7dajm3" path="res://Assets/3d/ogelspider/Blobfish/blobfish.glb" id="3_q8mfg"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_763dt"]
+height = 3.9094238
+radius = 1.7509766
+
+[node name="Blobfish" type="StaticBody3D" unique_id=1036713240]
+collision_layer = 4
+collision_mask = 271
+
+[node name="SimpleCollision" type="Area3D" parent="." unique_id=217394888]
+
+[node name="DetailedCollision" type="Area3D" parent="." unique_id=1220416271]
+
+[node name="Rollable" type="Node" parent="." unique_id=2084382761]
+script = ExtResource("1_kjmm4")
+object_name = "Blobfish"
+description = "They look happier and less blobby if they're in water."
+creator = "ogelspider"
+link = "https://sketchfab.com/3d-models/blobfish-ba3347a69dec4d10b63aee490ee5f82c"
+base_size = 0.3
+model_scale = 0.046
+max_dimension = 6.5
+center_height = 2.876
+
+[node name="RollupSound" parent="." unique_id=637469916 instance=ExtResource("2_t7qmc")]
+
+[node name="Sketchfab_Scene2" parent="." unique_id=91095136 instance=ExtResource("3_q8mfg")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 2.876, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1162585443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0783691, 0.1574297)
+shape = SubResource("CylinderShape3D_763dt")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=174230249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5430174, 2.150632, 0.3904757)
+shape = SubResource("CylinderShape3D_763dt")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=624835253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.543, 2.151, 0.39)
+shape = SubResource("CylinderShape3D_763dt")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=1068113017]
+transform = Transform3D(0.9999727, 0.0031840638, 0.0066677434, 0.004574976, 0.44181138, -0.89709634, -0.0058022984, 0.8971025, 0.44178474, 0.07149625, 2.0811148, -4.134634)
+shape = SubResource("CylinderShape3D_763dt")

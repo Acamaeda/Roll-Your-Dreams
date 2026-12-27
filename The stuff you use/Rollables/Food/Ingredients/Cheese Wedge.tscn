@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://2scw5xoc2oi2"]
+
+[ext_resource type="Script" uid="uid://dx6eyklyhmrga" path="res://Engine/Gameplay/Rollable/rollable.gd" id="1_cjf3u"]
+[ext_resource type="PackedScene" uid="uid://c42nqdb3cx7vk" path="res://Engine/Gameplay/Rollable/RollupSound.tscn" id="2_po1uy"]
+[ext_resource type="PackedScene" uid="uid://515h0w60lu7q" path="res://Assets/3d/CzernO/Cheese Wedge/cheese_wedge.glb" id="3_x7map"]
+
+[node name="Cheese Wedge" type="StaticBody3D" unique_id=1036713240]
+collision_layer = 4
+collision_mask = 271
+
+[node name="Collision" type="CollisionPolygon3D" parent="." unique_id=1868034373]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.1, 0)
+depth = 2.2
+polygon = PackedVector2Array(0, 0.948, -0.618, -1, 0.618, -1)
+
+[node name="SimpleCollision" type="Area3D" parent="." unique_id=217394888]
+
+[node name="DetailedCollision" type="Area3D" parent="." unique_id=1220416271]
+
+[node name="Rollable" type="Node" parent="." unique_id=2084382761]
+script = ExtResource("1_cjf3u")
+object_name = "Cheese Wedge"
+description = "Not the Big Cheese, that's you."
+creator = "CzernO"
+link = "https://sketchfab.com/3d-models/cheese-wedge-5167e6bba94a4c09b4d780f625bceeda"
+base_size = 0.07
+model_scale = 0.05
+max_dimension = 2.0
+center_height = 0.551
+
+[node name="RollupSound" parent="." unique_id=637469916 instance=ExtResource("2_po1uy")]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1286410211 instance=ExtResource("3_x7map")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55106413, 0)
