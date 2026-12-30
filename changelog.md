@@ -1,5 +1,8 @@
 # Changelog
 
+##0.6.1
+- Fixed player in the template level.
+
 #0.6
 - Added end-of-level screen.
 - Update Godot to 4.8
